@@ -1,0 +1,69 @@
+.locales {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 2px;
+  border: 1px solid var(--linha, #d1cddc);
+  border-radius: 999px;
+  padding: 3px;
+  font: 600 12px/1.2 "Instrument Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.locales a {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 34px;
+  border-radius: 999px;
+  color: var(--noite, #1b1930);
+  text-decoration: none;
+}
+.locales a:hover, .locales a:focus-visible { background: #e8f3ef; }
+.locales a[aria-current] { background: #116c60; color: #fff; }
+.locales a:focus-visible { outline: 2px solid #116c60; outline-offset: 2px; }
+.localized-academic, .localized-email { margin-block: 12px 0; }
+.localized-email a { font-weight: 650; text-decoration: underline; overflow-wrap: anywhere; }
+.localized-privacy-title { font-size: clamp(2rem, 6vw, 3.375rem); margin-block: 24px; }
+.localized-privacy-heading { font-size: clamp(1.375rem, 4vw, 2rem); margin: 36px 0 15px; }
+.topo-in, .nav-inner { gap: 12px; }
+html[lang="en"] .h1 { font-size: clamp(27px, 5.2vw, 56px); }
+html[lang="zh-Hans"] {
+  --sans: "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --serif: "Fraunces", "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --mono: "JetBrains Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html[lang="zh-Hans"] body { font-family: var(--sans); }
+html[lang="zh-Hans"] h1, html[lang="zh-Hans"] h2 { font-family: var(--serif); }
+html[lang="zh-Hans"] .h1 { font-family: var(--sans); font-size: clamp(28px, 6vw, 55px); }
+html[lang="zh-Hans"] .eyebrow { letter-spacing: .075em; }
+@media(max-width: 800px) {
+  .topo-in > .locales { margin-inline-start: auto; }
+  .nav-inner .back-home { display: none; }
+}
+@media(max-width: 380px) {
+  .topo-in { gap: 7px; }
+  .locales a { min-width: 28px; }
+}
+html[lang="en"] .fio-card li.h::after { content: "person"; }
+html[lang="en"] .fio-card li.a::after { content: "agent"; }
+html[lang="zh-Hans"] .fio-card li.h::after { content: "人员"; }
+html[lang="zh-Hans"] .fio-card li.a::after { content: "智能体"; }
+@media(max-width: 800px) {
+  .nav-inner { gap: 8px; }
+  .nav-inner .brand { flex-shrink: 0; gap: 6px; }
+  .nav-inner .brand-mark { width: 30px; height: 30px; }
+  .nav-inner .brand-word { font-size: 24px; }
+  .nav-inner .nav-contact { min-width: 0; white-space: normal; text-align: center; font-size: 12px; padding-inline: 8px; }
+  .nav-inner .nav-contact > span { display: none; }
+}
+@media(max-width: 380px) {
+  .nav-inner .brand-mark { width: 26px; height: 26px; }
+  .nav-inner .brand-word { font-size: 20px; }
+}
+@media(max-width: 480px) {
+  html[lang="en"] .topo-grid, html[lang="en"] .fech-grid { grid-template-columns: minmax(0, 1fr); }
+  html[lang="en"] .acoes .btn { white-space: normal; text-align: center; }
+  html[lang="en"] .menu-botao { padding-inline: 10px; gap: 6px; }
+}
+
+html[lang="zh-Hans"] .menu-botao { white-space: nowrap; }
+@media(max-width:380px) { html[lang="zh-Hans"] .menu-botao { padding-inline: 10px; gap: 6px; } }
