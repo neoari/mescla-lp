@@ -97,7 +97,10 @@ for public in PUBLIC_FILES:
     if public=='prisma/index.html' or not public.endswith(('.html','.css','.js')) or public=='assets/infographics.js':continue
     text=(ROOT/public).read_text()
     # A única exceção de Neoari é a identificação legal aprovada, uma vez no rodapé.
-    if public.endswith('.html'):
+    # 30/11/2026: as versões em inglês e chinês saem só com "Mescla" no rodapé (aprovação do André); a linha legal fica nas páginas em português.
+    if public.endswith('.html') and public.startswith(('en/','zh/')):
+        assert LEGAL_FOOTER not in text,(public,'Legal identity is only for the Portuguese pages')
+    elif public.endswith('.html'):
         page=html.fromstring(text)
         legal=page.xpath('//footer//p[@class="footer-legal"]')
         assert len(legal)==1 and legal[0].text_content()==LEGAL_FOOTER,(public,'Legal footer missing or changed')
